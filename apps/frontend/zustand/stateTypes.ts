@@ -39,3 +39,12 @@ export interface UserDataAction {
   setToken : (t : any) => void
 }
 export type UserDataStore = UserDataState & UserDataAction
+
+export interface WordMeaningState{
+  word : string[],
+  meaning : string | null
+}
+export interface WordMeaningAction {
+  setWordMeaning : (w : string[]) => void
+}
+export type WordMeaningStore = WordMeaningState & WordMeaningAction

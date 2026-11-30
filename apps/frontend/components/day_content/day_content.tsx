@@ -13,7 +13,7 @@ export default function DayContent(){
     const [summary, setSummary] = useState<WordSummary | null>(null);
     const getWord = async () => {
     const res = await client.api.v1.word.get({
-        query: { countPerLetter: 5, firstChar: "a" },
+        query: { countPerLetter: 5, firstChar: "c" },
     });
 
     if (!res.data) return;
@@ -52,7 +52,7 @@ export default function DayContent(){
     
     return <div className="h-full w-full ">
         <div className="flex h-[80vh] w-full justify-center items-center p-2 gap-3">
-            <div className="h-full w-full bg-[#8FD3C9] rounded-2xl p-4">
+            <div className="h-full w-full bg-[#8FD3C9] rounded-2xl p-4 overflow-y-auto custom-scrollbar">
                 <WordRender word={wordWithSetter} />
 
             </div>
