@@ -5,13 +5,17 @@ import { useState } from "react"
 import { Button } from "../ui/button"
 import WordRender, { WordSummary } from "./word_render"
 import axios from "axios"
+import { useWordMeaningStore } from "@/zustand/words"
 
 export default function DayContent(){
     
     const [data, setData] = useState<[]|any>([])
     const [word, setWord] = useState<{ text: string; meaning: string }[]>([]);
+    const setWordMeaning  =useWordMeaningStore(u => u.setWordMeaning)
+    const wordMean = useWordMeaningStore(u => u.word)
     const [summary, setSummary] = useState<WordSummary | null>(null);
     const getWord = async () => {
+        alert("reached here")
     const res = await client.api.v1.word.get({
         query: { countPerLetter: 5, firstChar: "c" },
     });
@@ -42,6 +46,8 @@ export default function DayContent(){
             meaning: meaningMap.get(w.text) ?? "",
         }));
 
+        setWordMeaning(merged)
+        console.log("word length -> ",wordMean.length)
         setWord(merged);
     };
 

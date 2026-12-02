@@ -11,7 +11,8 @@ export const useWordMeaningStore = create<WordMeaningStore>()(
     persist(
         (set) =>({
             ...wordMeaningDefault,
-            setWordMeaning : (w :string[]) => set({word : w})
+            setWordMeaning : (w ) => set({word : w}),
+            clearWordMeaning : () => set({word : [], meaning : null})
         }),{
             name : "word-meaning",
             storage : createJSONStorage(() =>localStorage),
@@ -19,3 +20,7 @@ export const useWordMeaningStore = create<WordMeaningStore>()(
         }
     )
 )
+
+if (typeof window !== "undefined") {
+  useWordMeaningStore.persist.rehydrate();
+}

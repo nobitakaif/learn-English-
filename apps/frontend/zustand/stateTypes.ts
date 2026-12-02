@@ -40,11 +40,28 @@ export interface UserDataAction {
 }
 export type UserDataStore = UserDataState & UserDataAction
 
+export type WordItem = {
+  text: string;
+  meaning: string;
+};
 export interface WordMeaningState{
-  word : string[],
+  word : WordItem[],
   meaning : string | null
 }
 export interface WordMeaningAction {
-  setWordMeaning : (w : string[]) => void
+  setWordMeaning: (w: WordItem[]) => void;
+  clearWordMeaning: () => void;
 }
+
 export type WordMeaningStore = WordMeaningState & WordMeaningAction
+
+export interface StoryState {
+  word : string[]
+  story : string
+  explanation : string
+}
+export interface StoryAction{
+  setExplanation : (w : string) => void,
+  setStory : (s : string) => void
+}
+export type StoryStore = StoryState & StoryAction

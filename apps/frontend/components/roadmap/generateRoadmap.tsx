@@ -14,6 +14,7 @@ export default function GenerateRoadMap(){
     const [data, setData] = useState()
     const [isLoading, setIsLoading] = useState(false)
 
+    
     console.log("roadmap in data -> ",data)
     
     return <div>
