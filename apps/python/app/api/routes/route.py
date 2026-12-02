@@ -8,6 +8,7 @@ from app.tools.day_task import get_story
 from app.tools.story_summarize import simplify_story
 from pydantic import BaseModel, Field
 from app.tools.day_task_stream import stream_story
+from app.tools.explain_story import explain_story
 from fastapi.responses import Response, StreamingResponse
 import edge_tts
 import tempfile
@@ -204,3 +205,26 @@ def summarize(story : str):
         simplify_story(story),
         media_type="text/plain"   
     )
+    
+
+async def generate_stream():
+    for i in range(1, 6):
+        yield f"data: {i}\n\n"
+        await asyncio.sleep(1)
+    
+@router.get("/stream")
+def stream():
+    
+    return StreamingResponse(
+        generate_stream(),
+        media_type="text/event-stream"
+    )
+
+
+class ExplainStroy(BaseModel):
+    words : list[str]
+    story : str
+@router.post("/regenerate_story")
+def regenerate_story(data : ExplainStroy):
+
+    return explain_story(data.words, data.story)
