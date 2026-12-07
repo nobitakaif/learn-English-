@@ -145,7 +145,7 @@ function LoginCard() {
                 <input type="checkbox" name="remember" className="size-4 rounded border-border accent-[#2B7BB9]" />
                 Remember me
               </label>
-              <a href="/forgot-password" className="font-medium text-foreground hover:text-primary hover:underline">
+              <a href="/forgot-password" className="font-medium ms-sm:text-sm text-foreground hover:text-primary hover:underline">
                 Forgot password?
               </a>
             </motion.div>

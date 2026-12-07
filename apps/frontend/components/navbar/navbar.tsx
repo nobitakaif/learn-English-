@@ -1,46 +1,64 @@
+"use client";
 
+import { useCallback, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { CiMenuBurger } from "react-icons/ci";
 import { AuthButton } from "./authButton";
 import { Logo } from "./logo";
+import { Sidebar } from "./sidebar";
+import { navItems } from "./nav-items";
 
-const navItem = [
-    {
-        name : "Home",
-        url : "/",
-        id : "home"
-    },
-    {
-        name : "About",
-        url : "/about",
-        id : "about"
-    },
-    {
-        name : "How it's works",
-        url : "/guide",
-        id : "how it's works"
-    },
-    {
-        name : "Contact",
-        url : "/contact",
-        id : "contact"
-    }
-]
+export function Navbar() {
+  const [isOpenSidebar, setIsOpenSidebar] = useState(false);
+  const pathname = usePathname();
 
-export function Navbar(){
-    return <div className="flex gap-2 h-14 w-full ">
-        <Logo />
-        <div className="bg-background flex justify-between gap-2 shadow-lg h-14 flex-9 rounded-full">
-            <div className="flex justify-evenly gap-10 items-center flex-7">
-                {navItem.map((el)=>(
-                    <div className="" key={el.id} >
-                        <span className="text-lg font-semibold bg-secondary py-2 rounded-full px-7 cursor-pointer">
-                            {el.name}
-                        </span>
-                    </div>
-                ))}
-            </div>
-            <div className="flex-2 justify-end flex items-center pr-4">
-                <AuthButton/>
-            </div>
+  const closeSidebar = useCallback(() => setIsOpenSidebar(false), []);
+
+  return (
+    <div className="flex h-14 w-full items-center gap-2">
+      <Logo />
+
+      {/* for the the desktop view */}
+      <div className="hidden h-14 flex-1 justify-between gap-2 rounded-full bg-background shadow-lg sm:flex">
+        <div className="flex flex-7 items-center justify-evenly gap-4">
+          {navItems.map((el) => {
+            const active = pathname === el.url;
+            return (
+              <Link
+                key={el.id}
+                href={el.url}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-full px-7 py-2 text-lg font-semibold transition-colors ${
+                  active ? "bg-secondary" : "hover:bg-secondary/60"
+                }`}
+              >
+                {el.name}
+              </Link>
+            );
+          })}
         </div>
+        <div className="flex flex-2 items-center justify-end pr-4">
+          <AuthButton />
+        </div>
+      </div>
+
+        {/* mobile size  */}
+      <div className="flex flex-1 items-center justify-end sm:hidden">
+        <button
+          type="button"
+          aria-label="Open menu"
+          aria-expanded={isOpenSidebar}
+          aria-controls="mobile-sidebar"
+          onClick={() => setIsOpenSidebar(true)}
+          className="rounded-lg p-2"
+        >
+          <CiMenuBurger size={35} />
+        </button>
+      </div>
+
+      {/* Always mounted so the slide animation works */}
+      <Sidebar isOpen={isOpenSidebar} onClose={closeSidebar} />
     </div>
+  );
 }

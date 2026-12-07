@@ -17,6 +17,7 @@ export function AuthButton(){
             const res = await client.api.v1.auth.me.get()
             console.log("userinfo here ->>>>",JSON.stringify(res.data))
             if(res.status == 200){
+                // @ts-ignore
                 setUserData(res.data?.name)
             }
         })()
