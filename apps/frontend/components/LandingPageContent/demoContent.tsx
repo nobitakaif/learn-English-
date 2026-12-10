@@ -115,7 +115,7 @@ export function DemoContent(){
  
         {/* Footer */}
         <div className="flex-1 bg-card-foreground   rounded-xl flex justify-center items-center">
-            <span className="text-xl font-semibold h-12 flex justify-center items-center text-secondary ">Hover the word which you don't understand and see magic</span>
+            <span className=" font-semibold h-12 text-xl max-sm:text-sm max-sm:text-center flex justify-center items-center text-secondary ">Hover the word which you don't understand and see magic</span>
         </div>
     </div>
 }

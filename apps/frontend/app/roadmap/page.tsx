@@ -1,14 +1,31 @@
-"use client"
-import GenerateRoadMap from "@/components/roadmap/generateRoadmap";
+"use client" 
 import { RenderRoadmap } from "@/components/roadmap/renderRoadmap";
-import { useRoadmapStore } from "@/zustand/roadmap";
+import { client } from "@/config/elysia-client";
 
-export default function Page(){
-    const data = useRoadmapStore(d => d.data)
+import { useEffect, useState } from "react";
 
-    console.log("data -> ", data)    
+export default function Page() {
+    const [data, setData] = useState<any | null>(null)
+
+    useEffect(() =>{
+        (async ()=>{
+            const  res = await client.api.v1.roadmap.get({query : {
+                roadmap : "beginner"
+            }})
+            // @ts-ignore
+            setData(res.data?.roadmapId.state.data)
+        })()
+    }, [])
+
+    if(!data){
+        return <div>
+            loading...
+        </div>
+    }
+    
+    console.log("data ->>",data)
+    
     return <div>
-        {/* laright  */}
         <RenderRoadmap data={data} />
     </div>
 }

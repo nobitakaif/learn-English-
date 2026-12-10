@@ -1,6 +1,7 @@
-// zustand/stateTypes.ts
+
 export type Level = "BEGINNER" | "MEDIUM" | "ADVANCE" | "TEST"
 export type Occupation = "STUDENT" | "WORKING PROFESSIONAL"
+import type { RenderData } from "@/types/roadmap";
 
 export interface UserInfoState {
   name: string
@@ -11,14 +12,24 @@ export interface UserInfoState {
   id : string | undefined
 }
 
-export interface RoadmapState {
-  data : any
+export interface Phase {
+  
+  [key: string]: unknown
 }
 
-export interface RoadmapAction{
-  setData : (d:any) => void
+export interface RoadmapData {
+  phases: Phase[]
 }
-export type RoadmapStore = RoadmapState & RoadmapAction 
+
+export interface RoadmapState {
+  data: RenderData | null
+}
+
+export interface RoadmapAction {
+  setRoadmap: (d: RoadmapData | null) => void
+}
+
+export type RoadmapStore = RoadmapState & RoadmapAction
 
 
 export interface UserInfoAction {
