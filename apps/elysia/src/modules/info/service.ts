@@ -17,6 +17,7 @@ export abstract class UserInfoService {
                     occupation: info.occupation,
                     currentLevel: info.level,
                     initialLevel: info.level,
+
                 },
                 create: {
                     userId: userId,

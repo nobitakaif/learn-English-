@@ -6,7 +6,7 @@ export namespace UserInfoModel{
         dob : t.Any(),
         phoneNumber : t.Number({}),
         occupation : t.UnionEnum(["STUDENT", "WORKING PROFESSIONAL"]),
-        level : t.UnionEnum(['BEGINNER', "MEDIUM", "ADVANCE", "TEST"])
+        level : t.UnionEnum(['BEGINNER', "MEDIUM", "ADVANCE", "TEST"]), 
     })
     export type UserInfoSchema = UnwrapSchema<typeof userInfoSchema>
 
