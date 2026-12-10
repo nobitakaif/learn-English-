@@ -19,13 +19,22 @@ enum AUTH_PROVIDER {
 }
 
 model User{
-  id                    String      @id @unique @default(uuid())  
+  id                    String      @id  @default(uuid())  
   userName              String      @unique
   email                 String      @unique
   provider              AUTH_PROVIDER    @default(GOOGLE)
   isEmailVerified       Boolean
   userInfo              UserInfo?
   avatar                String
+  userWord              UserWord[]
+  createdAt             DateTime @default( now())
+  updatedAt             DateTime @updatedAt @default(now())
+  
+}
+enum ROADMAP_LEVEL{
+  beginner
+  medium
+  advance
 }
 
 model Word {
@@ -39,26 +48,36 @@ model Word {
   @@index([firstChar])
 }
 
+
+model PreDefinedRoadmap{
+  id          String   @id  @default(uuid())
+  beginner    Json 
+  medium      Json  
+  advance     Json
+}
+
 model UserInfo {
-  id                String    @id     @unique   @default(uuid())
+  id                String    @id @default(uuid())
   nickName          String
   dob               String
   phoneNumber       String
   occupation        String
   currentLevel      String
   initialLevel      String
+  roadmap           ROADMAP_LEVEL?
   userId            String @unique
-  user              User @relation(fields: [userId], references: [id])
+  user              User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model UserWord { 
   id            String       @id      @default(uuid())
   userId        String
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
   wordId        Int
   word          Word   @relation(fields: [wordId], references: [id],onDelete: Cascade)
   lastSentAt    DateTime?
   nextReviewAt  DateTime  @default(now())
-  timeSent      Int     @default(0)
+  timesSent      Int     @default(0)
   intervalDays  Int     @default(0)
   easeFactor    Float    @default(2.5)
   known         Boolean   @default(false)
@@ -67,5 +86,5 @@ model UserWord {
   updatedAt   DateTime @updatedAt
 
   @@unique([userId, wordId])
-  @@index([userId, nextReviewAt])
+  @@index([userId, nextReviewAt, known])
 }
