@@ -1,6 +1,7 @@
 
 "use client"
 import { client } from "@/config/elysia-client"
+import { useUserInfoStore } from "@/zustand/userInfo"
 import { userUserDataStore } from "@/zustand/userTokenData"
 import { motion } from "framer-motion"
 import { redirect } from "next/navigation"
@@ -10,6 +11,7 @@ import { useEffect, useState } from "react"
 export function AuthButton(){
     const [isLoading, setIsLoading] = useState(false)
     const [userData, setUserData] = useState(false)
+    const { setName } = useUserInfoStore()
 
     useEffect(() =>{
         
@@ -19,6 +21,8 @@ export function AuthButton(){
             if(res.status == 200){
                 // @ts-ignore
                 setUserData(res.data?.name)
+                // @ts-ignore
+                setName(res.data?.name)
             }
         })()
     }, [])

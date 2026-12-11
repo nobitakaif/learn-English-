@@ -24,6 +24,7 @@ export default function Page(){
   return <div className="p-5 h-[90vh]">
 
       <Navbar/>
+      
       <Content/>
       {/* <Button  className ="p-2 h-8 text-lg  " 
         onClick={async () => {
