@@ -63,7 +63,7 @@ const STORY =
 export function DemoContent(){
     const [open, setOpen] = useState(false)
     
-    return <div className="h-[70vh] w-[90vh] flex flex-col rounded-xl p-3 gap-2   ">
+    return <div className="w-[90vh] flex flex-col rounded-xl p-3 gap-2   ">
 
         {/* Demo Content */}
             <div className="flex-9  rounded-2xl  flex justify-center items-center ">
