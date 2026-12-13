@@ -1,0 +1,33 @@
+name: Next.js CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'apps/frontend' 
+      - 'packages/db' 
+  pull_request:
+    paths:
+      - 'apps/frontend'
+      - 'packages/db'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: bun/action-setup@v4
+        with:
+          version: 9
+          
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'bun'
+          
+      - run: bun install
+      
+      # Run commands only for this specific app
+      - run: bun turbo run build --filter=web
+      - run: bun turbo run test --filter=web
