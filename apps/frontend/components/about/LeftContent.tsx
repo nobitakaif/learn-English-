@@ -62,7 +62,7 @@ export function LeftContent(){
                     key={tag.text}
                     // variants={chip}
                     whileHover={{ scale: 1.08, rotate: -2 }}
-                    className={`rounded-full px-5 py-3 text-xl font-bold border-popover border-2 cursor-default text-sidebar-accent  bg-${tag.color}`}
+                    className={`rounded-full px-5 py-3 text-xl font-bold border-popover border-2 cursor-default text-sidebar-accent  bg-${tag.color} shadow-md shadow-amber-400`}
                 >
                     {tag.text}
                 </motion.span>

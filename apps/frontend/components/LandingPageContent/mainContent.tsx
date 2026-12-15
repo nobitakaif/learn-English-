@@ -53,12 +53,12 @@ export function LayoutTextFlipDemo() {
 
                 <p className="mt-4 text-lg text-gray-900 lg:mt-0 lg:ml-4 font-pj">Join with <span className="font-bold">4600+ Developers</span> and start getting feedbacks right now</p>
             </div>
-            <div className="mt-7">{   name ? 
+            <div className="mt-7 ">{   name ? 
                         <Button className={"h-11 w-[50%] text-xl"}>
                             Continue
                         </Button>
                     : 
-                        <Button>
+                        <Button className={"h-11 w-[50%] text-xl"}>
                             Start Learning
                         </Button>
                 }

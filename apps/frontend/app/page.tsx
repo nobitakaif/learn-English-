@@ -10,6 +10,7 @@ import { RoadmapData, UserView } from "@/components/landing Page/authorizedUser"
 import { Navbar } from "@/components/navbar/navbar";
 import { Content } from "@/components/LandingPageContent/content";
 import { AboutSection } from "@/components/about/aboutSection";
+import { Working } from "@/components/how it work/work";
  "@/components/roadmap/generateRoadmap";
 
  
@@ -22,24 +23,16 @@ export default function Page(){
   const [isLoading, setIsLoading] = useState(false)
   const [data, setData] = useState<RoadmapData | undefined>()
 
-  return <div className="p-5 h-[90vh]">
+  return <div className="p-5 h-screen">
 
       <Navbar/>
 
       <Content/>
-      <AboutSection/>
-      {/* <Button  className ="p-2 h-8 text-lg  " 
-        onClick={async () => {
-          setIsLoading(true)
-          console.log("reacher here!")
-          const res = await axios.get("http://localhost:8000/api/roadmap?occupation=bio_engineer")
-          setData(res.data)
-          console.log(res.data)
-          setIsLoading(false)
-          }}
-      > Generate Roadmap</Button>
-
-    <UserView view={data}/> */}
+      <div className="flex flex-col gap-4">
+        <AboutSection/>
+        <Working/>
+      </div>
+      
       
   </div>
 }
