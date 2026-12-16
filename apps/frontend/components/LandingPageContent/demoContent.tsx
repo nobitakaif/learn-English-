@@ -88,7 +88,7 @@ export function DemoContent(){
                          onMouseEnter={() => setOpen(i)}
                          onMouseLeave={() => setOpen(false)}
                          onClick={() => setOpen(isOpen ? null : i)}
-                         className={`cursor-pointer rounded px-0.5 transition-colors hover:bg-emerald-100 ${
+                         className={`cursor-pointer rounded px-0.5 transition-colors hover:bg-chart-2 ${
                              isOpen ? "bg-emerald-100" : ""
                          }`}
                          >
