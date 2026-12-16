@@ -1,4 +1,5 @@
 import { LeftContent } from "./LeftContent";
+import { RightContent } from "./RightContent";
 
 export function AboutSection(){
     return <div className="h-screen">
@@ -8,8 +9,8 @@ export function AboutSection(){
                 <LeftContent/>
             </div>
             {/* Right */}
-            <div className=" h-full w-full">
-
+            <div className="h-full  w-full">
+                <RightContent/>
             </div>
         </div>
     </div>
