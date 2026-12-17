@@ -24,16 +24,23 @@ export default function Page(){
   const [isLoading, setIsLoading] = useState(false)
   const [data, setData] = useState<RoadmapData | undefined>()
 
-  return <div className=" h-screen">
+  return<div className="min-h-screen">
+  <Navbar />
 
-      <Navbar/>
+  <section id="home"><Content /></section>
 
-      <Content/>
-      <div className="flex flex-col gap-4 p-5">
-        <AboutSection/>
-        <Working/>
-      </div>
-      
-      <ContactPage/>
+  <div className="flex flex-col gap-4 p-5">
+    <section id="about">
+      <AboutSection />
+    </section>
+
+    <section id="how-it-works">
+      <Working />
+    </section>
   </div>
+
+  <section id="contact">
+    <ContactPage />
+  </section>
+</div>
 }

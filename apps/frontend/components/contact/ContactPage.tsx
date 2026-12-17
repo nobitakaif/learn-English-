@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ContactForm } from "./form";
 
 const items = [
   {
@@ -94,13 +95,13 @@ export function ContactPage() {
 
   return (
     <div className="flex min-h-screen w-full items-end">
-      <div className="flex min-h-[80vh] w-full items-center justify-center rounded-t-[100px] bg-foreground">
+      <div className="flex  min-h-[70vh] w-full items-center justify-center  rounded-t-[100px] bg-foreground">
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          className="flex w-[90vw] flex-col gap-10 p-5 py-16"
+          className="flex w-[60vw] flex-col gap-10 px-14 py-12 "
         >
           <div className="flex flex-col gap-4">
             <motion.h1
@@ -129,6 +130,7 @@ export function ContactPage() {
             ))}
           </div>
         </motion.div>
+        <ContactForm/>
       </div>
     </div>
   );
