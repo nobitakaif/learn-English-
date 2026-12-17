@@ -11,6 +11,7 @@ import { Navbar } from "@/components/navbar/navbar";
 import { Content } from "@/components/LandingPageContent/content";
 import { AboutSection } from "@/components/about/aboutSection";
 import { Working } from "@/components/how it work/work";
+import { ContactPage } from "@/components/contact/ContactPage";
  "@/components/roadmap/generateRoadmap";
 
  
@@ -23,16 +24,16 @@ export default function Page(){
   const [isLoading, setIsLoading] = useState(false)
   const [data, setData] = useState<RoadmapData | undefined>()
 
-  return <div className="p-5 h-screen">
+  return <div className=" h-screen">
 
       <Navbar/>
 
       <Content/>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 p-5">
         <AboutSection/>
         <Working/>
       </div>
       
-      
+      <ContactPage/>
   </div>
 }

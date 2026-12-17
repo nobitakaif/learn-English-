@@ -16,7 +16,7 @@ export function Navbar() {
   const closeSidebar = useCallback(() => setIsOpenSidebar(false), []);
 
   return (
-    <div className="flex h-14 w-full items-center gap-2">
+    <div className="flex h-14 w-full items-center gap-2 p-5 mt-5">
       <Logo />
 
       {/* for the the desktop view */}

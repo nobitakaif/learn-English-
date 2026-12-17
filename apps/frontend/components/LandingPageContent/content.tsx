@@ -2,7 +2,7 @@ import { DemoContent } from "./demoContent";
 import { LayoutTextFlipDemo } from "./mainContent";
 
 export function Content(){
-    return <div className="h-full w-full flex justify-center items-center">
+    return <div className="h-full w-full flex justify-center items-center p-5">
         {/* Left */}
             <div className="h-full w-full lg:mt-10 ">
                 <LayoutTextFlipDemo/>
