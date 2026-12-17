@@ -34,23 +34,27 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Backdrop */}
+      
       <div
         aria-hidden="true"
         onClick={onClose}
         className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 sm:hidden ${
-          isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          isOpen
+            ? "opacity-100"
+            : "pointer-events-none invisible opacity-0"
         }`}
       />
 
-      {/* Drawer */}
+      
       <aside
         id="mobile-sidebar"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`fixed left-0 top-0 z-50 flex h-dvh w-[75%] max-w-xs flex-col bg-background shadow-2xl transition-transform duration-300 sm:hidden ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-3/4 max-w-xs flex-col bg-background transition-transform duration-300 ease-in-out sm:hidden ${
+            isOpen
+              ? "translate-x-0 shadow-2xl"
+              : "-translate-x-[calc(100%+30px)] shadow-none"
+          }`}
       >
         <div className="flex items-center justify-between p-4">
           <span className="text-lg font-bold">Menu</span>
@@ -70,7 +74,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             return (
               <Link
                 key={el.id}
-                href={el.url}
+                href={`#${el.id}`}
                 onClick={onClose}
                 aria-current={active ? "page" : undefined}
                 className={`rounded-full px-5 py-3 text-lg font-semibold transition-colors ${
