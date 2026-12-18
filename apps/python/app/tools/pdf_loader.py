@@ -6,7 +6,7 @@ load_dotenv()
 
 model = ChatGroq(model="openai/gpt-oss-120b")
 
-loader = PyPDFLoader("https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf")
+loader = PyPDFLoader("https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf") # here first agent will give the link like first agent have 2-3 link so one by one this is receive 
 
 docs = loader.load()[0].page_content
 

@@ -20,8 +20,9 @@ from prisma import Prisma
 import traceback
 from datetime import date
 from app.db import db
-# from 
-
+from app.tools.pdf_summarizer.finder import find_papers
+from app.tools.pdf_summarizer.schema import SummaryResponse
+from app.tools.pdf_summarizer.summarizer import summarize_paper, summarize_all
 router = APIRouter()
 
 
@@ -228,3 +229,20 @@ class ExplainStroy(BaseModel):
 def regenerate_story(data : ExplainStroy):
 
     return explain_story(data.words, data.story)
+
+
+@router.get("/summaries", response_model=SummaryResponse)
+async def get_summarize(
+    topic : str = Query(..., min_length=2, max_length=100),
+    background : str | None = Query(None, max_length=200),
+    count : int = Query(3, ge=2, le=4)
+):
+    query, papers = await find_papers(topic, background, count)
+    if not papers:
+        raise HTTPException(404, "No open access PDFs found. Try different words")
+    
+    print (papers)
+
+
+    summaries = await summarize_all(papers)                          
+    return SummaryResponse(topic=topic, search_query=query, papers=summaries)
