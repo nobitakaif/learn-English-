@@ -24,6 +24,7 @@ from app.tools.pdf_summarizer.finder import find_papers
 from app.tools.pdf_summarizer.schema import SummaryResponse
 from app.tools.pdf_summarizer.summarizer import summarize_paper, summarize_all
 router = APIRouter()
+from app.api.pdf.loader2 import pdf_loader as explain_pdf, pdf_stream
 
 
 
@@ -243,6 +244,27 @@ async def get_summarize(
     
     print (papers)
 
-
+    
     summaries = await summarize_all(papers)                          
     return SummaryResponse(topic=topic, search_query=query, papers=summaries)
+
+@router.get("/loader_pdf")
+async def pdf_loader(url : str = Query(..., min_length=2)):
+    res = await explain_pdf(url)
+    return {
+        "url" : url,
+        "summary" : res,
+    }
+
+
+@router.get("/loader_pdf/stream")
+async def pdf_loader_stream(url: str = Query(..., min_length=8, max_length=2000)):
+    return StreamingResponse(
+        pdf_stream(url),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",   
+        },
+    )
