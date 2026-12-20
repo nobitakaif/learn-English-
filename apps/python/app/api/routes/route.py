@@ -25,7 +25,8 @@ from app.tools.pdf_summarizer.schema import SummaryResponse
 from app.tools.pdf_summarizer.summarizer import summarize_paper, summarize_all
 router = APIRouter()
 from app.api.pdf.loader2 import pdf_loader as explain_pdf, pdf_stream
-
+from app.tools.word_story.schema import StoryRequest, StoryResult
+from app.tools.word_story.word_story_generator import generate_story, StoryError
 
 
 
@@ -268,3 +269,10 @@ async def pdf_loader_stream(url: str = Query(..., min_length=8, max_length=2000)
             "X-Accel-Buffering": "no",   
         },
     )
+
+@router.post("/word_story", response_model=StoryResult)
+async def word_story(body: StoryRequest):
+    try:
+        return await generate_story(body.words)
+    except StoryError as e:
+        raise HTTPException(status_code=503, detail=str(e))
