@@ -60,7 +60,7 @@ export default function PaperSummary() {
   }, []);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 p-10">
+    <div className="mx-auto flex max-w-full flex-col gap-6 p-10">
       {!finished && !error && (
         <p className="text-sm opacity-70">
           {status}
