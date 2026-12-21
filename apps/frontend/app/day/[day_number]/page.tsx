@@ -6,6 +6,9 @@ export default function Page({
 }: {
   params: Promise<{ day_number: string }>;
 }) {
+
+  
+  
   return (
     <div>
       <Suspense fallback={<div>Loading day...</div>}>
@@ -21,5 +24,5 @@ async function DayLoader({
   params: Promise<{ day_number: string }>;
 }) {
   const { day_number } = await params;
-  return <DayContent dayNumber={day_number} />;
+  return <DayContent />;
 }

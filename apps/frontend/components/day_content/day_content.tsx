@@ -16,45 +16,45 @@ export default function DayContent(){
     const [summary, setSummary] = useState<WordSummary | null>(null);
     const getWord = async () => {
         alert("reached here")
-    const res = await client.api.v1.word.get({
-        query: { countPerLetter: 5, firstChar: "c" },
-    });
+            const res = await client.api.v1.word.get({
+                query: { countPerLetter: 5, firstChar: "c" },
+            });
 
-    if (!res.data) return;
+        if (!res.data) return;
 
-    // @ts-ignore
-    const words = res.data.word;                                  
-    setData(res.data);
+        // @ts-ignore
+        const words = res.data.word;                                  
+        setData(res.data);
 
-    const wordTexts = words.map((w:any) => w.text);                   
+        const wordTexts = words.map((w:any) => w.text);                   
 
-        const meaningRes = await axios.post(
-            "http://localhost:8080/api/word2",
-            { word: wordTexts },
-            { headers: { "Content-Type": "application/json" } }
-        );
-        
-        const meaningMap = new Map<string, string>(
-            meaningRes.data.items.map((it: { word: string; meaning: string }) => [
-            it.word,
-            it.meaning,
-            ])
-        );
+            const meaningRes = await axios.post(
+                "http://localhost:8080/api/word2",
+                { word: wordTexts },
+                { headers: { "Content-Type": "application/json" } }
+            );
+            
+            const meaningMap = new Map<string, string>(
+                meaningRes.data.items.map((it: { word: string; meaning: string }) => [
+                it.word,
+                it.meaning,
+                ])
+            );
 
-        const merged = words.map((w :any) => ({
-            text: w.text,
-            meaning: meaningMap.get(w.text) ?? "",
-        }));
+            const merged = words.map((w :any) => ({
+                text: w.text,
+                meaning: meaningMap.get(w.text) ?? "",
+            }));
 
-        setWordMeaning(merged)
-        console.log("word length -> ",wordMean.length)
-        setWord(merged);
-    };
+            setWordMeaning(merged)
+            console.log("word length -> ",wordMean.length)
+            setWord(merged);
+        };
 
-    const wordWithSetter = word.map((w) => ({
-    ...w,
-    setSummaryData: setSummary,       // 👈 hand the parent's setter to each item
-  }));
+        const wordWithSetter = word.map((w) => ({
+        ...w,
+        setSummaryData: setSummary,       
+    }));
     
     return <div className="h-full w-full ">
         <div className="flex h-[80vh] w-full justify-center items-center p-2 gap-3">
@@ -82,6 +82,8 @@ export default function DayContent(){
                     )}
             </div>
         </div>
-        <Button onClick={getWord} className={"w-full h-12 text-lg text-chart-2"}>Get data</Button>
+        <div className="w-full h-12">
+            {(word.length != 0) ? <Button onClick={getWord} className={"w-full h-12 text-lg text-chart-2"}>Generate Story</Button> : <Button onClick={getWord} className={"w-full h-12 text-lg text-chart-2"}>Get Data</Button> }
+        </div>
     </div>
 }

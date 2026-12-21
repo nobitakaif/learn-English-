@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import { AnimatePresence, motion } from "motion/react";
+import { useWordMeaningStore } from "@/zustand/words";
 
 const API = `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"}/api/word_story`;
 const MAX_WORDS = 15;
@@ -21,7 +22,7 @@ const LOADING_STEPS = [
 
 const EXAMPLES = ["ephemeral", "meticulous", "ameliorate", "give up"];
 
-/** Splits "a, b, c" into words and validates them. Pure function, no side effects. */
+
 function parseWords(raw: string, current: string[]) {
   const next = [...current];
   let error: string | null = null;
@@ -46,7 +47,7 @@ function parseWords(raw: string, current: string[]) {
   return { words: next, error };
 }
 
-/** Turns **word** into a highlighted <mark>. Used for the example sentences. */
+
 function Highlight({ text }: { text: string }) {
   return (
     <>
@@ -86,7 +87,33 @@ export default function StoryBuilder() {
   const abortRef = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  // rotate the loading messages
+  const saved = useWordMeaningStore((s) => s.word);
+  const savedWords = useMemo(
+    () => [...new Set(saved.map((w) => w.text))],   // removes duplicates
+    [saved]
+  );
+  
+  const prefilled = useRef(false);
+
+  useEffect(() => {
+    if (prefilled.current || savedWords.length === 0) return;
+    prefilled.current = true;
+    const { words: initial } = parseWords(savedWords.slice(0, 30).join("\n"), []);
+    setWords(initial);
+  }, [savedWords]);
+  
+    function toggleSaved(w: string) {
+      const selected = words.some((x) => x.toLowerCase() === w.toLowerCase());
+      if (selected) {
+        setWords(words.filter((x) => x.toLowerCase() !== w.toLowerCase()));
+        setError(null);
+      } else {
+        const parsed = parseWords(w, words);   // checks the limit and the letters-only rule
+        setWords(parsed.words);
+        setError(parsed.error);
+      }
+    }
+  
   useEffect(() => {
     if (!loading) return;
     setStep(0);
@@ -94,10 +121,10 @@ export default function StoryBuilder() {
     return () => clearInterval(id);
   }, [loading]);
 
-  // cancel the request if the user leaves the page
+  
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  // scroll to the story when it arrives
+  
   useEffect(() => {
     if (result) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [result]);
@@ -121,7 +148,7 @@ export default function StoryBuilder() {
 
   async function generate() {
     if (loading) return;
-    const list = input.trim() ? commit(input) : words; // include a word typed but not added yet
+    const list = input.trim() ? commit(input) : words; 
     if (!list.length) {
       setError("Add at least one word.");
       return;

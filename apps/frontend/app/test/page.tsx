@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { client } from "@/config/elysia-client";
 import { useWordMeaningStore } from "@/zustand/words";
 
 export default function Page() {
@@ -11,13 +13,18 @@ export default function Page() {
     console.log(word)
     
     
+    
     return (
         <div>
+            
         {wordMeaning.map((w) => (
             <div key={w.text}>
             <strong>{w.text}</strong>: {w.meaning}
             </div>
         ))}
+
+        
+        
         </div>
     );
 }
